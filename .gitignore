@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+
+# Local environment: never commit secrets. .env.example holds the documented defaults.
+.env
+.env.*
+!.env.example
+
+# Uploaded files (FILES_DIR)
+/storage
+loadtest/results/
+
+docs/
+loadtest/

@@ -1,0 +1,58 @@
+{
+  "name": "liveazy-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">= 22.11.0"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env --enable-source-maps dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check",
+    "db:create": "tsx --env-file-if-exists=.env scripts/db-create.ts",
+    "db:migrate": "tsx --env-file-if-exists=.env scripts/migrate.ts up",
+    "db:migrate:status": "tsx --env-file-if-exists=.env scripts/migrate.ts status",
+    "db:migrate:new": "tsx scripts/migrate.ts new",
+    "bills:generate": "tsx --env-file-if-exists=.env scripts/generate-bills.ts",
+    "request:answer": "tsx --env-file-if-exists=.env scripts/answer-request.ts",
+    "db:seed": "tsx --env-file-if-exists=.env scripts/seed-dev.ts",
+    "loadtest": "tsx loadtest/run.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.1.2",
+    "@fastify/rate-limit": "^11.2.1",
+    "aws4fetch": "1.0.20",
+    "close-with-grace": "^2.5.0",
+    "fastify": "^5.12.5",
+    "fastify-plugin": "^6.0.0",
+    "fastify-type-provider-zod": "^7.0.0",
+    "jose": "^6.2.12",
+    "kysely": "^0.29.6",
+    "pg": "^8.23.1",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/autocannon": "^7.12.7",
+    "@types/node": "^22.20.5",
+    "@types/pg": "^8.23.1",
+    "autocannon": "^8.0.0",
+    "eslint": "^10.12.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.13.0",
+    "pino-pretty": "^13.2.0",
+    "prettier": "^3.9.9",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.71.1"
+  }
+}
